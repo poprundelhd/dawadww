@@ -17,42 +17,16 @@ namespace TurkMite
         }
     }
 
-    class Turkmite 
+    class OriginalTurkmite : TurkmiteBase
     {
-        public Mat Image { get; }
-        private int x;
-        private int y;
-        private int direction;  // 0 up, 1 right, 2 down, 3 left
-        private Mat.Indexer<Vec3b> indexer;
-        public TurkMite(Mat image)
-        {
-            Image = image;
-            x = image.Cols / 2;
-            y = image.Rows / 2;
-            direction = 0;
-            indexer = image.GetGenericIndexer<Vec3b>();
-        }
-
         readonly Vec3b black = new Vec3b(0, 0, 0);
         readonly Vec3b white = new Vec3b(255, 255, 255);
 
-        public void Step()
+        public OriginalTurkmite(Mat image) : base(image)
         {
-            indexer[y, x] = GetNextColorAndUpdateDirection(indexer[y, x]);
-            PerformMove();
         }
 
-        private void PerformMove()
-        {
-            direction = (direction+4) % 4;
-            var delta = new(int x, int y)[] { (0, -1), (1, 0), (0, 1), (-1, 0) };
-            x += delta[direction].x;
-            y += delta[direction].y;
-            x = Math.Max(0, Math.Min(Image.Cols, x));
-            y = Math.Max(0, Math.Min(Image.Rows, y));
-        }
-
-        private Vec3b GetNextColorAndUpdateDirection(Vec3b currentColor)
+        protected override Vec3b GetNextColorAndUpdateDirection(Vec3b currentColor)
         {
             if (currentColor == black)
             {
@@ -65,6 +39,41 @@ namespace TurkMite
                 direction--;
             }
         }
+    }
+
+    abstract class TurkmiteBase
+    {
+        public Mat Image { get; }
+        private int x;
+        private int y;
+        private int direction;  // 0 up, 1 right, 2 down, 3 left
+        private Mat.Indexer<Vec3b> indexer;
+        public TurkmiteBase(Mat image)
+        {
+            Image = image;
+            x = image.Cols / 2;
+            y = image.Rows / 2;
+            direction = 0;
+            indexer = image.GetGenericIndexer<Vec3b>();
+        }
         
+        readonly private (int x, int y)[] delta = new(int x, int y)[] { (0, -1), (1, 0), (0, 1), (-1, 0) };
+
+        public void Step()
+        {
+            indexer[y, x] = GetNextColorAndUpdateDirection(indexer[y, x]);
+            PerformMove();
+        }
+
+        private void PerformMove()
+        {
+            direction = (direction + 4) % 4;
+            x += delta[direction].x;
+            y += delta[direction].y;
+            x = Math.Max(0, Math.Min(Image.Cols, x));
+            y = Math.Max(0, Math.Min(Image.Rows, y));
+        }
+
+        protected abstract Vec3b GetNextColorAndUpdateDirection(Vec3b currentColor);
     }
 }
