@@ -36,6 +36,11 @@ namespace TurkMite
             else
                 return (black, -1);
         }
+
+        protected override int PreferredIterationCount()
+        {
+            return 500000;
+        }
     }
 
     class OriginalTurkmite : TurkmiteBase
@@ -50,6 +55,10 @@ namespace TurkMite
         protected override Vec3b GetNextColorAndUpdateDirection(Vec3b currentColor)
         {
            return (currentColor == black) ? (white, 1) : (black, -1);
+        }
+        protected override int PreferredIterationCount()
+        {
+            return 13000;
         }
     }
 
@@ -89,5 +98,6 @@ namespace TurkMite
         }
 
         protected abstract Vec3b GetNextColorAndUpdateDirection(Vec3b currentColor);
+        public abstract int PreferredIterationCount { get; }
     }
 }
