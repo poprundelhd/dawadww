@@ -49,6 +49,20 @@ namespace TurkmiteTests
             turkmite.PerformMove(0);
             AssertTurkmiteState(finalX, finalY, direction);
         }
+
+        [TestMethod]
+        public void StepUpdatesCorrectly()
+        {
+            turkmite.X = 5;
+            turkmite.Y = 5;
+            turkmite.D = 0;
+            turkmite.Step();
+            var indexer = turkmite.Image.GetGenericIndexer<Vec3b>();
+            var newColor = indexer[5, 5];
+            Assert.AreEqual(turkmite.ReturnedColor, newColor);
+            // Note: mock returns "turn right".
+            AssertTurkmiteState(6, 5, 1);
+        }
         
         [TestMethod]
         public void GetNextColorAndUpdateDirection_IsCalled()
@@ -64,6 +78,7 @@ namespace TurkmiteTests
             public int X { get { return this.x; } set { this.x = value; } }
             public int Y { get { return this.y; } set { this.y = value; } }
             public int D { get { return this.direction; } set { this.direction = value; } }
+            public readonly Vec3b ReturnedColor = new Vec3b(1,1,1);
 
             public new void PerformMove(int deltaDirection)
             {
@@ -74,7 +89,7 @@ namespace TurkmiteTests
             {
                 // Mocked to monitor invocation
                 GetNextColorAndUpdateDirectionInvoked = true;
-                return (new Vec3b(0,0,0), 0);
+                return (ReturnedColor, 1);
             }
     
             public TestTurkmiteBase(Mat img) : base(img)
