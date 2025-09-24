@@ -28,16 +28,7 @@ namespace TurkMite
 
         protected override Vec3b GetNextColorAndUpdateDirection(Vec3b currentColor)
         {
-            if (currentColor == black)
-            {
-                indexer[y, x] = white;
-                direction++;
-            }
-            else
-            {
-                indexer[y, x] = black;
-                direction--;
-            }
+           return (currentColor == black) ? (white, 1) : (black, -1);
         }
     }
 
@@ -61,8 +52,10 @@ namespace TurkMite
 
         public void Step()
         {
-            indexer[y, x] = GetNextColorAndUpdateDirection(indexer[y, x]);
-            PerformMove();
+            int deltaDirection;
+            (indexer[y, x], deltaDirection) =
+                GetNextColorAndUpdateDirection(indexer[y, x]);
+            PerformMove(deltaDirection);
         }
 
         private void PerformMove()
