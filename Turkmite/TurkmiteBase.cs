@@ -1,4 +1,7 @@
-abstract class TurkmiteBase
+using System;
+using OpenCvSharp;
+
+public abstract class TurkmiteBase
 {
         public Mat Image { get; }
         protected int x;

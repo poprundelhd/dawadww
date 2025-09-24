@@ -1,4 +1,6 @@
-class ThreeColorTurkmite : TurkmiteBase
+using OpenCvSharp;
+
+public class ThreeColorTurkmite : TurkmiteBase
 {
         readonly private Vec3b black = new Vec3b(0, 0, 0);
         readonly private Vec3b white = new Vec3b(255, 255, 255);
@@ -18,8 +20,5 @@ class ThreeColorTurkmite : TurkmiteBase
                 return (black, -1);
         }
 
-        protected override int PreferredIterationCount()
-        {
-            return 500000;
-        }
+        public override int PreferredIterationCount { get; } = 13000;
 }
