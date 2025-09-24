@@ -1,10 +1,10 @@
 abstract class TurkmiteBase
 {
         public Mat Image { get; }
-        private int x;
-        private int y;
-        private int direction;  // 0 up, 1 right, 2 down, 3 left
-        private Mat.Indexer<Vec3b> indexer;
+        protected int x;
+        protected int y;
+        protected int direction;  // 0 up, 1 right, 2 down, 3 left
+        protected Mat.Indexer<Vec3b> indexer;
         public TurkmiteBase(Mat image)
         {
             Image = image;
@@ -24,8 +24,9 @@ abstract class TurkmiteBase
             PerformMove(deltaDirection);
         }
 
-        private void PerformMove()
+        protected void PerformMove(int deltaDirection)
         {
+            direction += deltaDirection;
             direction = (direction + 4) % 4;
             x += delta[direction].x;
             y += delta[direction].y;
@@ -33,6 +34,6 @@ abstract class TurkmiteBase
             y = Math.Max(0, Math.Min(Image.Rows, y));
         }
 
-        protected abstract Vec3b GetNextColorAndUpdateDirection(Vec3b currentColor);
+        protected abstract (Vec3b newColor, int deltaDirection) GetNextColorAndUpdateDirection(Vec3b currentColor);
         public abstract int PreferredIterationCount { get; }
 }
