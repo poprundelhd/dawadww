@@ -7,7 +7,7 @@ class OriginalTurkmite : TurkmiteBase
         {
         }
 
-        protected override Vec3b GetNextColorAndUpdateDirection(Vec3b currentColor)
+        protected override (Vec3b newColor, int deltaDirection) GetNextColorAndUpdateDirection(Vec3b currentColor)
         {
            return (currentColor == black) ? (white, 1) : (black, -1);
         }
